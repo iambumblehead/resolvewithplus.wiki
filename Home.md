@@ -12,7 +12,8 @@ resolvewithplus( 'koa', '/root/resolvewith/test/' );
   * locates paths with non-standard extensions such as ".tsx",
   * caches module paths it returns, and returns the same paths for subsequent matching calls,
   * still improving and fails to resolve some ESM export patterns, please report any issue you find,
-  * is called the same way as `import.meta.resolve`, with two parameters "specifier" and a "parent"
+  * is called the same way as `import.meta.resolve`, with two parameters "specifier" and a "parent",
+  * is not async
 
 
 ## supported ESM export patterns
