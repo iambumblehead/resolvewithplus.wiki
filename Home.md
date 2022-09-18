@@ -3,7 +3,7 @@ resolvewithplus
 
 ```javascript
 resolvewithplus( 'koa', '/root/resolvewith/test/' );
-// '/root/resolvewith/node_modules/koa/dist/koa.mjs'
+// 'file:///root/resolvewith/node_modules/koa/dist/koa.mjs'
 ```
 
 `resolvewithplus` resolves module paths à la the [`import.meta.resolve` node.js function][33] or the [`import-meta-resolve` npm package.][35] `resolvewithplus` [is only ~5.12kB][36] compared to [import-meta-resolve's ~182kB size,][37] at this time of writing. `resolvewithplus` has limited goals and exists mostly to be small and to resolve module paths for `esmock`,
@@ -11,65 +11,9 @@ resolvewithplus( 'koa', '/root/resolvewith/test/' );
   * locates modules at the local-filesystem only,
   * locates paths with non-standard extensions such as ".tsx",
   * caches module paths it returns, and returns the same paths for subsequent matching calls,
-  * still improving and fails to resolve some ESM export patterns, please report any issue you find,
   * is called the same way as `import.meta.resolve`, with two parameters "specifier" and a "parent",
   * is not async
 
-
-## supported ESM export patterns
-
-More "complicated" ESM export patterns may yet be un-supported, for example ["#" sign subpath-patterns][38] are still un-supported. The support chart below shows export patterns currently supported by esmock,
-
-<table>
-  <tbody>
-    <tr>
-      <td align="left">&nbsp;
-        <pre lang="json">{
-  "name": "test",
-  "exports": "./main.js"
-}</pre></td>
-      <td align="left" style="white-space:normal;"><b>top-level exports</b></td>
-    </tr>
-    <tr>
-      <td align="left">&nbsp;
-        <pre lang="json">{
-  "name": "test",
-  "exports": {
-    "types": "./main.ts",
-    "require": "./main.js",
-    "import": "./main.mjs"
-  }
-}</pre></td>
-      <td align="left" style="white-space:normal;"><b>subpath exports, simplified</b></td>
-    </tr>
-    <tr>
-      <td align="left">&nbsp;
-        <pre lang="json">{
-  "name": "test",
-  "exports": {
-    "." : {
-      "require": "./main.js",
-      "import": "./main.mjs"
-    }
-  }
-}</pre></td>
-      <td align="left" style="white-space:normal;"><b>subpath exports, nested</b></td>
-    </tr>
-    <tr>
-      <td align="left">&nbsp;
-        <pre lang="json">{
-  "name": "test",
-  "exports": {
-    "." : [ {
-      "import" : "./index.mjs",
-      "require" : "./index.cjs"
-    }, "./index.cjs" ]
-  }
-}</pre></td>
-      <td align="left" style="white-space:normal;"><b>subpath exports, nested list</b></td>
-    </tr>
-  </tbody>
-</table>
 
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
 [30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
