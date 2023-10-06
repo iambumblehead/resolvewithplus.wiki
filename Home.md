@@ -37,6 +37,12 @@ resolvewithplus('react-dom/server', '/resolvewith/test/', {
 }) // 'file:///resolvewith/node_modules/react-dom/server.browser.js'
 ```
 
+A special priority value is ":spectype". This indicates the file type relative to the package type. For example, a package with type "module" resolves "import" values and a package with type "commonjs" resolves "require" values. The ":spectype" placeholder value is used because package type is known at runtime only.
+```javascript
+resolvewithplus('react-dom/server', '/resolvewith/test/', {
+  priority: [':spectype', 'default']
+}) // 'file:///resolvewith/node_modules/react-dom/server.import.js'
+```
 
 
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
