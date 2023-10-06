@@ -15,6 +15,30 @@ resolvewithplus( 'koa', '/root/resolvewith/test/' );
   * is not async
 
 
+----------------------------------------------------------------
+
+
+`resolvewithplus` supports optional `isbrowser`, `istypescript` and `isimport` fields and when one of these is specified the resolver prioritizes browser-exported files, typecript and module files. By default, `isimport` is `true`
+```javascript
+resolvewithplus('react-dom/server', '/resolvewith/test/', {
+  isbrowser: true
+}) // 'file:///resolvewith/node_modules/react-dom/server.browser.js'
+```
+
+
+`resolvewithplus` also supports an advanced `priority` option. When a package.json is parsed, the `priority` list determines the priority of named-exports in this order: `browser` (if `isbrowser`), then `import` then `node` then `default`. Use the `priority` list to specify a custom ordering. _If you are using nodejs, this is probably not needed,_
+``` javascript
+resolvewithplus('react-dom/server', '/resolvewith/test/', {
+  priority: ['deno', 'default']
+}) // 'file:///resolvewith/node_modules/react-dom/server.deno.js'
+
+resolvewithplus('react-dom/server', '/resolvewith/test/', {
+  priority: ['browser', 'default']
+}) // 'file:///resolvewith/node_modules/react-dom/server.browser.js'
+```
+
+
+
 [20]: https://github.com/iambumblehead/esmock/pull/68#issuecomment-1191884521
 [30]: https://github.com/facebook/jest/issues/11786#issuecomment-907136701
 [31]: https://nodejs.org/api/esm.html#resolver-algorithm-specification
