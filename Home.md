@@ -18,7 +18,7 @@ resolvewithplus( 'koa', '/root/resolvewith/test/' );
 ----------------------------------------------------------------
 
 
-`resolvewithplus` supports optional `isbrowser`, `istypescript` and `isimport` fields and when one of these is specified the resolver prioritizes browser-exported files, typecript and module files. By default, `isimport` is `true`
+`resolvewithplus` supports optional `isbrowser`, `istypescript` fields and when one of these is specified the resolver prioritizes browser-exported files and typecript files,
 ```javascript
 resolvewithplus('react-dom/server', '/resolvewith/test/', {
   isbrowser: true
@@ -26,7 +26,7 @@ resolvewithplus('react-dom/server', '/resolvewith/test/', {
 ```
 
 
-`resolvewithplus` also supports an advanced `priority` option. When a package.json is parsed, the `priority` list determines the priority of named-exports in this order: `browser` (if `isbrowser`), then `import` then `node` then `default`. Use the `priority` list to specify a custom ordering. _If you are using nodejs, this is probably not needed,_
+`resolvewithplus` also supports an advanced `priority` option. When a package.json is parsed, the `priority` list determines the priority of named-exports in this order: `browser` (if `isbrowser`), then `import` then `:spectype` (import or require, depending upon package.json type) then `default`. Use the `priority` list to specify a custom ordering. _If you are using nodejs, this is probably not needed,_
 ``` javascript
 resolvewithplus('react-dom/server', '/resolvewith/test/', {
   priority: ['deno', 'default']
